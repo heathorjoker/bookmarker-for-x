@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bookmarker · Library</title>
+  <link rel="icon" href="assets/icon32.png">
+  <link rel="stylesheet" href="page.css">
+  <link rel="stylesheet" href="library.css">
+  <script src="ui.js"></script>
+  <script src="marks.js"></script>
+  <script type="module" src="library.js"></script>
+</head>
+<body>
+  <button class="scrim" aria-label="Close sidebar" tabindex="-1"></button>
+  <aside>
+    <a class="brand" href="library.html"><img src="assets/mark.svg" alt="">Bookmarker</a>
+    <nav aria-label="Library">
+      <div id="views"></div>
+      <div class="folder-heading">
+        <h2>Folders</h2>
+        <button class="icon-button" id="add" data-icon="plus" aria-label="New folder" title="New folder"></button>
+      </div>
+      <div id="folders"></div>
+    </nav>
+    <footer>
+      <a href="https://x.com/home" target="_blank" rel="noreferrer" data-icon="x" data-size="17">Open X <span data-icon="diagonal" data-size="14"></span></a>
+      <button id="backup" data-icon="download">Backup &amp; restore</button>
+    </footer>
+  </aside>
+  <main>
+    <header>
+      <button id="toggle" class="icon-button" data-icon="menu" aria-label="Toggle sidebar"></button>
+      <label class="search" data-icon="search">
+        <input type="search" aria-label="Search bookmarks" placeholder="Search bookmarks" autocomplete="off">
+        <kbd>Ctrl K</kbd>
+      </label>
+      <button class="primary" id="new" data-icon="plus" data-size="17">New folder</button>
+    </header>
+    <section>
+      <div class="heading">
+        <div class="title">
+          <h1 class="truncate">All bookmarks</h1>
+          <span id="count" hidden></span>
+          <button id="edit" class="icon-button" data-icon="more" aria-label="Folder options" title="Folder options" hidden></button>
+        </div>
+        <div class="tools" hidden>
+          <label class="sort">
+            <span data-icon="sort" data-size="16"></span>
+            <select aria-label="Sort bookmarks">
+              <option value="new">Newest first</option>
+              <option value="old">Oldest first</option>
+              <option value="author">Author A–Z</option>
+            </select>
+            <span data-icon="down" data-size="14"></span>
+          </label>
+          <div class="switch">
+            <button class="icon-button" data-icon="grid" data-size="16" aria-label="Grid view" title="Grid view" id="grid"></button>
+            <button class="icon-button" data-icon="list" data-size="17" aria-label="List view" title="List view" id="list"></button>
+          </div>
+        </div>
+      </div>
+      <div id="results"></div>
+      <button class="secondary" id="more" hidden>Show more</button>
+    </section>
+  </main>
+  <dialog aria-labelledby="modal-title"></dialog>
+  <div id="toast" popover="manual" role="status"></div>
+</body>
+</html>

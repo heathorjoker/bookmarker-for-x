@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bookmarker • Local timeline fixture</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: light-dark(#fff, #000);
+      --ink: light-dark(#0f1419, #e7e9ea);
+      --secondary: light-dark(#536471, #89959f);
+      --line: light-dark(#eff3f4, #2f3336);
+    }
+    * { box-sizing: border-box; }
+    body { background: var(--paper); color: var(--ink); margin: 0; font: 15px/1.35 -apple-system, BlinkMacSystemFont, Arial, sans-serif; }
+    main { max-width: 600px; min-height: 100vh; margin: 0 auto; border-inline: 1px solid var(--line); }
+    nav { display: flex; justify-content: space-around; border-bottom: 1px solid var(--line); }
+    nav b { padding: 16px 0; border-bottom: 4px solid #1d9bf0; }
+    nav span { color: var(--secondary); padding-top: 16px; font-weight: 600; }
+    article { padding: 13px 16px 5px; border-bottom: 1px solid var(--line); }
+    a { color: inherit; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    time { color: var(--secondary); }
+    .post { display: flex; gap: 10px; }
+    .body { flex: 1; min-width: 0; }
+    [data-testid="User-Name"] { display: flex; gap: 5px; color: var(--secondary); }
+    [data-testid="User-Name"] > :first-child { font-weight: bold; color: var(--ink); }
+    [data-testid="tweetText"] { white-space: pre-wrap; overflow-wrap: anywhere; margin: 2px 0 10px; }
+    [data-testid="tweetText"] a { color: #1d9bf0; }
+    [data-testid="Tweet-User-Avatar"] { height: 40px; width: 40px; border-radius: 50%; display: grid; place-items: center; background: #f7dbbd; color: #8d3e21; font-weight: bold; }
+    [role="group"], button { display: flex; align-items: center; color: var(--secondary); }
+    [role="group"] { justify-content: space-between; margin-top: 7px; gap: 2px; }
+    [role="group"] > div:nth-child(-n+4) { flex: 1 1 auto; }
+    button { background: none; border: 0; padding: 0 3px; gap: 5px; height: 32px; font-size: 13px; }
+    button svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.9; }
+    .repost { margin: 0 0 6px 26px; color: var(--secondary); font-size: 13px; font-weight: 600; }
+    .quote { margin-top: 6px; padding: 11px; border: 1px solid var(--line); border-radius: 14px; }
+    .quote [data-testid="tweetText"] { margin: 5px 0 0; }
+    .media { display: block; height: 125px; margin: 12px 0; border-radius: 14px; background: linear-gradient(145deg, #356b74, #b8d7bb 50%, #ffe4a5); }
+    #detail [role="group"] > div { flex: 0 1 auto; }
+    #detail [role="group"] { border-top: 1px solid var(--line); padding-top: 6px; }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="reply" viewBox="0 0 24 24"><path d="M8 19H7a7 7 0 0 1 0-14h9a7 7 0 0 1 4 13L9 23v-4Z"/></symbol>
+    <symbol id="repost" viewBox="0 0 24 24"><path d="m1 8 4-4 4 4M5 5v11q0 3 3 3h5m10-3-4 4-4-4m4 3V8q0-3-3-3h-5"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C-8 8 7-3 12 7c5-10 20 1 0 14Z"/></symbol>
+    <symbol id="views" viewBox="0 0 24 24"><path d="M4 12v8M10 3v17m5-12v12m5-5v5"/></symbol>
+    <symbol id="bookmark" viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5z"/></symbol>
+    <symbol id="share" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
+  </svg>
+  <main>
+    <nav><b>For you</b><span>Following</span></nav>
+
+    <article id="coding" role="article" data-testid="tweet">
+      <div class="post">
+        <a href="/mira_dev" data-testid="Tweet-User-Avatar">MS</a>
+        <div class="body">
+          <div data-testid="User-Name">
+            <div><a href="/mira_dev"><span>Mira Shah</span></a></div>
+            <div><a href="/mira_dev"><span>@mira_dev</span></a> · <a href="/mira_dev/status/11001?s=20"><time datetime="2026-12-29T10:00:00.000Z">2h</time></a></div>
+          </div>
+          <div data-testid="tweetText"><span>My favorite TypeScript trick for a JavaScript project: add </span><span>// @ts-check</span><span> to a single file. You can catch bugs before migrating the rest of the code.</span></div>
+          <div role="group" aria-label="8 replies, 32 reposts, 240 likes, 4,200 views">
+            <div><button data-testid="reply"><svg><use href="#reply"/></svg>8</button></div>
+            <div><button data-testid="retweet"><svg><use href="#repost"/></svg>32</button></div>
+            <div><button data-testid="like"><svg><use href="#heart"/></svg>240</button></div>
+            <div><a href="/mira_dev/status/11001/analytics"><button><svg><use href="#views"/></svg>4.2K</button></a></div>
+            <div><button aria-label="Bookmark" data-testid="bookmark"><svg><use href="#bookmark"/></svg></button></div>
+            <div><button aria-label="Share"><svg><use href="#share"/></svg></button></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article id="ideas" role="article" data-testid="tweet">
+      <div class="repost"><a href="/niko">↻ &nbsp; Niko reposted</a></div>
+      <div class="post">
+        <a href="/jo_makes" data-testid="Tweet-User-Avatar" style="background:#cfecff;color:#19559c">JL</a>
+        <div class="body">
+          <div data-testid="User-Name">
+            <div><a href="/jo_makes"><span>Jo Lee</span></a></div>
+            <div><a href="/jo_makes">@jo_makes</a> · <a href="https://twitter.com/jo_makes/status/11002"><time datetime="2026-12-29T08:00:00Z">4h</time></a></div>
+          </div>
+          <div data-testid="tweetText">A small idea for your next team meeting:<br>Start by asking what everyone changed their mind about this week.</div>
+          <div role="link" class="quote">
+            <div data-testid="User-Name">
+              <div><a href="/ben">Ben West</a></div>
+              <div><a href="/ben">@ben</a> · <a href="/ben/status/999"><time datetime="2026-12-28T13:00:00Z">Dec 28</time></a></div>
+            </div>
+            <div data-testid="tweetText">What is one thing your team does that others should try?</div>
+          </div>
+          <div role="group">
+            <div><button data-testid="reply"><svg><use href="#reply"/></svg>16</button></div>
+            <div><button data-testid="retweet"><svg><use href="#repost"/></svg>27</button></div>
+            <div><button data-testid="like"><svg><use href="#heart"/></svg>390</button></div>
+            <div><button><svg><use href="#views"/></svg>7K</button></div>
+            <div><button aria-label="Remove Bookmark" data-testid="removeBookmark"><svg><use href="#bookmark"/></svg></button></div>
+            <div><button aria-label="Share"><svg><use href="#share"/></svg></button></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article id="detail" role="article" data-testid="tweet">
+      <div class="post">
+        <a href="/kai_lens" data-testid="Tweet-User-Avatar" style="background:#bde5d3;color:#1d554c">KR</a>
+        <div data-testid="User-Name" style="display:block">
+          <div><a href="/kai_lens">Kai Rao</a></div>
+          <div><a href="/kai_lens">@kai_lens</a></div>
+        </div>
+      </div>
+      <a href="/kai_lens/status/11003/photo/1">
+        <picture data-testid="tweetPhoto" class="media">
+          <!-- Render a local transparent pixel while retaining a realistic img.src. -->
+          <source srcset="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=">
+          <img alt="Image" src="https://pbs.twimg.com/media/fixture-preview?format=jpg&amp;name=small">
+        </picture>
+      </a>
+      <a href="/kai_lens/status/11003"><time datetime="2026-12-29T06:00:00Z">6:00 AM · Dec 29, 2026</time></a>
+      <div role="group">
+        <div><button data-testid="reply"><svg><use href="#reply"/></svg>3</button></div>
+        <div><button data-testid="retweet"><svg><use href="#repost"/></svg>12</button></div>
+        <div><button data-testid="like"><svg><use href="#heart"/></svg>98</button></div>
+        <div><button data-testid="bookmark"><svg><use href="#bookmark"/></svg>5</button></div>
+        <div><button aria-label="Share"><svg><use href="#share"/></svg></button></div>
+      </div>
+    </article>
+  </main>
+
+  <!-- Clone into main to simulate timeline pagination. -->
+  <template id="more">
+    <article id="extra" role="article" data-testid="tweet">
+      <div data-testid="User-Name">
+        <div><a href="/niko">Niko</a></div>
+        <div><a href="/niko">@niko</a> · <a href="/niko/status/11004"><time datetime="2026-12-29T02:00:00Z">10h</time></a></div>
+      </div>
+      <div data-testid="tweetText">Can anyone recommend a good book about architecture? <a href="/ben/status/999">An earlier discussion</a></div>
+      <div role="group">
+        <div><button data-testid="reply"><svg><use href="#reply"/></svg>7</button></div>
+        <div><button data-testid="retweet"><svg><use href="#repost"/></svg>1</button></div>
+        <div><button data-testid="like"><svg><use href="#heart"/></svg>14</button></div>
+        <div><button aria-label="Share"><svg><use href="#share"/></svg></button></div>
+      </div>
+    </article>
+  </template>
+</body>
+</html>

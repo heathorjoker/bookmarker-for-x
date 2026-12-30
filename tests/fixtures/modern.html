@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bookmarker • Timeline without test IDs</title>
+  <style>
+    body { margin: 0; font: 15px/1.35 system-ui, sans-serif; color: #0f1419; }
+    main { margin-inline: auto; max-width: 600px; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    article { padding: 16px; border-bottom: 1px solid #ddd; }
+    article article { border: 1px solid #ddd; border-radius: 12px; }
+    a { color: #536471; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a > div[dir=auto] { color: #0f1419; font-weight: bold; }
+    .row, .row > span { display: flex; align-items: center; gap: 4px; }
+    .stack { flex-direction: column; align-items: flex-start; }
+    [role=group] { display: flex; justify-content: space-between; }
+    [role=group] button { border: none; background: none; color: #536471; }
+    article > div { margin-block: 6px; }
+    [role=link] { border: 1px solid #ddd; padding: 12px; border-radius: 12px; }
+    [role=link] > article { border: 0; padding: 0; border-radius: 0; }
+    [role=button] { color: #1d9bf0; }
+  </style>
+</head>
+<body>
+<main>
+  <section>
+    <ul>
+      <li>
+        <div role="article">
+          <article role="none" id="timeline">
+            <div><a href="/niko">Niko reposted</a></div>
+            <div class="row">
+              <a href="/mira_dev">
+                <picture>
+                  <source srcset="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=">
+                  <img alt="" src="https://pbs.twimg.com/profile_images/1/mira.jpg">
+                </picture>
+              </a>
+              <div class="row">
+                <span>
+                  <a href="/mira_dev"><div dir="auto">Mira Shah</div></a>
+                  <div><span role="button" aria-label="Verified">✓</span></div>
+                </span>
+                <span><a href="/mira_dev"><span dir="ltr">@mira_dev</span></a></span>
+              </div>
+              <span>· <a href="/mira_dev/status/21001">Dec 23</a></span>
+            </div>
+            <div>Replying to <a href="/jo_makes">@jo_makes</a></div>
+            <div lang="en" dir="auto"><span>TypeScript tips from </span><a href="/jo_makes/status/21002">Jo</a><span>.</span></div>
+            <div role="link">
+              <article>
+                <div class="row">
+                  <span><a href="/jo_makes"><div dir="auto">Jo Lee</div></a></span>
+                  <span><a href="/jo_makes"><span dir="ltr">@jo_makes</span></a></span>
+                </div>
+                <a href="/jo_makes/status/21002">Dec 22</a>
+                <div lang="en" dir="auto">Quoted text</div>
+              </article>
+            </div>
+            <div role="group"><div><button>Reply</button></div><div><button>Bookmark</button></div></div>
+          </article>
+        </div>
+      </li>
+      <li>
+        <article id="single">
+          <div class="row stack">
+            <span><a href="/jo_makes"><div dir="auto">Jo Lee</div></a></span>
+            <span><a href="/jo_makes"><span dir="ltr">@jo_makes</span></a></span>
+          </div>
+          <div lang="en" dir="auto"><span>A new idea for 2027.</span><br><a href="/jo_makes/status/111">Read part one</a></div>
+          <article role="none" id="quoted">
+            <div class="row">
+              <span><a href="/kai_lens"><div dir="auto">Kai Rao</div></a></span>
+              <span><a href="/kai_lens"><span dir="ltr">@kai_lens</span></a></span>
+            </div>
+            <a href="/kai_lens/status/21003">Dec 20</a>
+            <div lang="en" dir="auto">Nested quote</div>
+          </article>
+          <div>
+            <a href="/jo_makes/status/21002">8:05 AM · Dec 22, 2026</a>
+            <a href="/jo_makes/status/21002/analytics">15K Views</a>
+          </div>
+          <div role="group"><div><button>Reply</button></div><div><button>Bookmark</button></div></div>
+        </article>
+      </li>
+      <li>
+        <div role="article">
+          <article role="none" id="sponsored">
+            <div class="row">
+              <span><a href="/shop"><div dir="auto">Store</div></a></span>
+              <span><a href="/shop"><span dir="ltr">@shop</span></a></span>
+              <span>Ad</span>
+              <span><a href="/shop/status/888">Dec 19</a></span>
+            </div>
+            <div lang="en" dir="auto"><a href="/shop/status/888">Shop now</a></div>
+          </article>
+        </div>
+      </li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

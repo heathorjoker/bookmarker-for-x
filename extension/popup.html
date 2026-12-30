@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Bookmarker</title>
+  <link rel="stylesheet" href="page.css">
+  <link rel="stylesheet" href="popup.css">
+  <script src="ui.js"></script>
+  <script src="marks.js"></script>
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><img alt="" src="assets/mark.svg">Bookmarker</div>
+    <a class="icon-button" data-icon="resize" href="library.html" aria-label="Open full library" title="Open full library" target="_blank"></a>
+  </header>
+  <label class="search" data-icon="search">
+    <input type="search" placeholder="Search bookmarks" aria-label="Search bookmarks" autocomplete="off">
+    <kbd>Ctrl K</kbd>
+  </label>
+  <nav aria-label="Browse">
+    <button id="recent" aria-pressed="true">Recent</button>
+    <button id="folders" aria-pressed="false">Folders</button>
+  </nav>
+  <main></main>
+  <footer>
+    <div class="theme-heading">
+      <span id="theme-label">X theme</span>
+      <label class="motion">Animate scenes <input type="checkbox" id="scene-motion" checked></label>
+    </div>
+    <div class="themes" role="group" aria-labelledby="theme-label">
+      <button type="button" value="coast" aria-pressed="true" title="Use Seaside on X">
+        <span data-icon="check" data-size="12"></span>Seaside
+      </button>
+      <button type="button" value="lantern" aria-pressed="false" title="Use Lanterns on X">
+        <span data-icon="check" data-size="12"></span>Lanterns
+      </button>
+      <button type="button" value="original" aria-pressed="false" title="Restore X’s original appearance">
+        <span data-icon="x" data-size="27"></span>
+        <span data-icon="check" data-size="12"></span>Original
+      </button>
+    </div>
+    <div class="mark-row" role="group" aria-labelledby="mark-label">
+      <div class="mark-heading">
+        <span id="mark-label">Save button</span>
+        <span class="mark-preview" aria-hidden="true">After saving <span></span></span>
+      </div>
+      <div class="mark-options"></div>
+    </div>
+    <p id="theme-error" role="alert" hidden></p>
+    <a href="library.html" target="_blank" id="library">Open library <span data-icon="diagonal" data-size="15"></span></a>
+  </footer>
+</body>
+</html>
