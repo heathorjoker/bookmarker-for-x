@@ -2,7 +2,7 @@
 
 Bookmarker puts a save button beside the username on X posts. Choose **Coding**, **Interesting ideas**, **Unfiled**, or **New folder**. A check mark confirms the save. Click it again to move or remove the bookmark. X's own bookmarks are independent.
 
-**[Download Bookmarker.zip](https://github.com/heathorjoker/bookmarker-for-x/releases/latest/download/Bookmarker.zip)** · [Release notes](https://github.com/heathorjoker/bookmarker-for-x/releases/latest) · [Privacy](PRIVACY.md)
+**[Download Bookmarker.zip](https://github.com/heathorjoker/bookmarker-for-x/raw/refs/heads/builds/v1.2.0/Bookmarker.zip)** · [SHA-256](https://github.com/heathorjoker/bookmarker-for-x/blob/builds/v1.2.0/Bookmarker.zip.sha256) · [Release notes](RELEASE.md) · [Privacy](PRIVACY.md)
 
 ## Install in desktop Chrome
 
