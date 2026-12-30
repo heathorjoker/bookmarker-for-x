@@ -1,17 +1,23 @@
+![Bookmarker for X with the Seaside train and the suggested Coding folder](docs/bookmarker.png)
+
 # Bookmarker for X
 
-Bookmarker puts a save button beside the username on X posts. Choose **Coding**, **Interesting ideas**, **Unfiled**, or **New folder**. A check mark confirms the save. Click it again to move or remove the bookmark. X's own bookmarks are independent.
+Save X posts to folders right beside the author’s name. Bookmarker suggests a folder on your device and lets you search saved text, authors and links later. Your library stays in your Chrome profile, separate from X’s own bookmarks.
 
-**[Download Bookmarker.zip](https://github.com/heathorjoker/bookmarker-for-x/raw/refs/heads/builds/v1.2.0/Bookmarker.zip)** · [SHA-256](https://github.com/heathorjoker/bookmarker-for-x/blob/builds/v1.2.0/Bookmarker.zip.sha256) · [Release notes](RELEASE.md) · [Privacy](PRIVACY.md)
+**Free · Desktop Chrome · Manual installation**
 
 ## Install in desktop Chrome
 
-1. Download **Bookmarker.zip** above. Extract it into a permanent folder and check that it contains `manifest.json`.
-2. Open `chrome://extensions` and turn on **Developer mode**.
-3. Click **Load unpacked** and choose the extracted folder. Chrome will grant Bookmarker access to posts on X and Twitter.
-4. Refresh X and click the bookmark beside a username. Your saved posts stay in this Chrome profile.
+**[Download Bookmarker.zip · v1.2.0](https://github.com/heathorjoker/bookmarker-for-x/raw/3ff3b3cd9c2b51b7d6b567c649e6ba5dbcedc7fe/Bookmarker.zip)** · [Source](https://github.com/heathorjoker/bookmarker-for-x/tree/v1.2.0/extension) · [SHA-256](https://github.com/heathorjoker/bookmarker-for-x/blob/3ff3b3cd9c2b51b7d6b567c649e6ba5dbcedc7fe/Bookmarker.zip.sha256) · [Privacy](PRIVACY.md)
 
-For this manual install, leave the extracted folder in place. There's no build step. [Google’s illustrated instructions](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked) show the same controls.
+This is an unpacked extension distributed outside the Chrome Web Store. Only load code you trust. Bookmarker can read and change pages on X and Twitter to add the save button and optional themes. Updates are manual.
+
+1. **Extract Bookmarker.zip** to a folder you’ll keep. Look for `manifest.json` inside.
+2. **Open Chrome’s extensions page.** Paste `chrome://extensions` into the address bar and turn on **Developer mode**.
+3. **Choose Load unpacked** and select the folder containing `manifest.json`.
+4. **Refresh X.** Click the bookmark beside a username and choose **Coding**, **Interesting ideas** or **New folder**. A check mark confirms the save.
+
+On your phone? Send this page to your computer and open it in desktop Chrome. [See Google’s illustrated setup guide](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked).
 
 ![Seaside on a sample timeline](docs/coast.png)
 
