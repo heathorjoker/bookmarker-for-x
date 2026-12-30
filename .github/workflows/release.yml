@@ -1,0 +1,27 @@
+name: Publish extension ZIP
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and package Bookmarker
+        run: |
+          test "$GITHUB_REF_NAME" = "v$(node -p "require('./extension/manifest.json').version")"
+          npm test
+          npm run package
+          sha256sum Bookmarker.zip > Bookmarker.zip.sha256
+      - name: Publish the tested version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" Bookmarker.zip Bookmarker.zip.sha256 \
+            --verify-tag --title "Bookmarker for X $GITHUB_REF_NAME" --notes-file RELEASE.md
